@@ -215,10 +215,55 @@ JackalAPIView 의 핵심 함수들입니다.
 
 #### get_object(self, request, **kwargs)
 
+Detail, Update, Delete 등에서는 하나의 객체를 가져와야 합니다. 그럴 땐 `get_object` 를 사용하면 됩니다.
 
+
+    class TestAPI(JackalAPIView):
+        model = Post
+        lookup_map = {'post_id': 'id'}
+        serializer_class = PostSerializer
+        extra_kwargs = {'is_deleted': False}
+
+        def get(self, request, **kwargs):
+            obj = self.get_object(requset, **kwargs)
+            cls = self.get_serializer_class()
+            ser = cls(obj)
+            return self.simple_response(ser.data)
+
+    urlpatterns = [
+        path('post/<int:post_id>', TestAPI.as_view())
+    ]
+
+`TestAPI` 는 url parameter 로 온 post_id 를 lookup_map 을 통해 Post의 id 필드에 대응시켜 Post object 하나를 가져옵니다. 또한 extra_kwargs 를 지정했기에 `is_deleted=False` 조건도 추가됩니다.
 
 #### get_filtered_queryset(self, request, **kwargs)
 
+List를 구현할 때는 특정한 조건에 맞게 필터링된 쿼리셋이 필요합니다. 그럴 땐 `get_filtered_queryset` 을 이용하면 됩니다.
+
+
+    class TestAPI(JackalAPIView):
+        model = Post
+        lookup_map = {'user_id': 'author_id'}
+        filter_map = {
+            'deleted': 'is_deleted',
+            'start_date': 'created_at__gte',
+            'end_date': 'created_at__lte'
+        }
+        search_dict = {
+            'all': ('title__contains', 'content__contains', 'author__name__contains'),
+        }
+
+        def get(self, request, **kwargs):
+            queryset = self.get_filtered_queryset(requset, **kwargs)
+            cls = self.get_serializer_class()
+            ser = cls(queryset, many=True)
+            return self.simple_response(ser.data)
+
+    urlpatterns = [
+        path('user/<int:user_id>/post', TestAPI.as_view())
+    ]
+
+`TestAPI` 는 url parameter 로 온 user_id를 lookup_map 을 통해 Post의 author_id 필드에 대응시켜 필터링 합니다. 그 뒤에, filter_map 을 이용해서 GET parameter 로 온 값들을 필터링 합니다. 마지막으로, search_dict 를 통해 GET parameter로 검색 처리를 하고, 쿼리셋을 반환해줍니다.
 
 #### get_user_queryset(self, request, queryset=None)
 
