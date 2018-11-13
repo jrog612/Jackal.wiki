@@ -1,5 +1,3 @@
-# Query Filter
-
 QueryFilter 는 HTTP Request의 GET 파라매터를 쉽고 직관적이게 필터링하도록 도와주는 클래스입니다.
 
 
