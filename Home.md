@@ -5,8 +5,8 @@
 
 Jackal의 핵심 기능은 JackalAPIView 와 Generic APIViews 에 있습니다. 다음 문서를 참조해주세요.
 
-* JackalAPIView
-* Generics APIViews
+* [JackalAPIView](https://github.com/joyongjin/Jackal/wiki/JackalAPIView)
+* [Generics APIViews](https://github.com/joyongjin/Jackal/wiki/Generics-APIViews)
 
 
 ## 목차
