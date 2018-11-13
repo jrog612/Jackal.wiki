@@ -25,14 +25,14 @@
 
 Jackal 을 이용해서 APIView 를 구현해 봅시다.
 
-
-    from jackal.views.generics import CreateMixin, DetailUpdateDestroyMixin, PaginateListMixin
-
+먼저 모델과 serializer 입니다.
 
     class Post(models.Model):
+        author = models.Foreignkey('auth.User', on_delete=models.CASECADE)
         title = models.CharField(max_length=50)
         content = models.TextField()
         created_at = models.DateTimeField(auto_now_add=True)
+        is_deleted = models.BooleanField(default=False)
 
 
     class PostSerializer(serializers.ModelSerializer):
@@ -40,30 +40,73 @@ Jackal 을 이용해서 APIView 를 구현해 봅시다.
             model = Post
             fields = '__all__'
 
+DRF 를 알고 있다면 익숙할 겁니다. 그 다음에 APIView 하나를 만들어보죠.
+
+    class PostListView(APIView):
+        def get(self, request):
+            queryset = Post.objects.all()
+            ser = PostSerializer(queryset, many=True)
+            return Response(ser.data)
+
+이 간단한 APIView 는 모든 포스트 목록을 반환합니다. 여기까진 어렵지 않아요. 하지만 이제 필터링을 구현해 봅시다. GET parameter 에서 온 값들을 이용해서 포스트 목록을 필터링 해야 합니다.
+
+    class PostListView(APIView):
+        def get(self, request):
+            queryset = Post.objects.all()
+            p = request.query_params
+            
+            if p.get('is_deleted') is not None:
+                queryset = queryset.filter(is_deleted=p['is_deleted'])
+            
+            if p.get('author') is not None:
+                queryset = queryset.filter(author_id=p['author'])
+                
+            if p.get('search_keyword') is not None:
+                kw = p.get('search_keyword')
+                
+                s_type = p.get('search_type')
+                
+                if s_type is None:
+                    queryset = queryset.filter(
+                        Q(title__contains=kw), Q(content__contains=kw), Q(author__name__contains=kw)
+                    )
+                elif s_type == 'title':
+                    queryset = queryset.filter(
+                        title__contains=kw
+                    )
+                elif s_type == 'content':
+                    queryset = queryset.filter(
+                        content__contains=kw
+                    )
+                elif s_type == 'author_name':
+                    queryset = queryset.filter(
+                        author__name__contains=kw
+                    )
+            
+            ser = PostSerializer(queryset, many=True)
+            return Response(ser.data)
+
+음 코드가 늘어났네요. 단순히 몇가지의 필드에 대한 필터링과 검색 기능을 추가했을 뿐인데도요.
+이건 좋지 않아요. 만약 우리가 포스트 외에도, 댓글, 태그, 유저 등을 필터링 하고 검색할 수 있게 해준다면 어떻게 될까요?
+끔찍하군요. 게다가 저기엔 페이지네이션도 적용되지 않았습니다!
+
+자 이제 Jackal 을 사용해봅시다. 
+
+    from jackal.views.generics import PaginateListMixin, CreateMixin
 
     class PostListCreateAPI(PaginateListMixin, CreateMixin):
         queryset = Post.objects.all()
         serializer_class = PostSerializer
-        post_inspect_map = {
-        'title': {'required': True},
-        'content': {}
-    }
-
-
-    class PostDetailUpdateDeleteView(DetailUpdateDestroyMixin):
-        model = Post
-        patch_inspect_map = {
-            'title': {'required': True},
-            'content': {}
+        filter_map = {
+            'is_deleted': 'is_deleted',
+            'author': 'author_id'
         }
-        serializer_class = PostSerializer
-        lookup_map = {'post_id': 'id'}
+        search_dict = {
+            'all': ('title__contains', 'content__contains', 'author__name__contains'),
+            'title': 'title__contains',
+            'content': 'content__contains',
+            'author_name': 'author__name__contains',
+        }
 
-Post 모델에 대한 list, create, detail, update, delete 가 모두 구현되었습니다.
-간단하죠?
+깔끔해졌습니다. 그리고 명확하죠. 그럼에도 위와 같은 작동을 합니다. 심지어 페이지네이션까지도요!
 
-위의 코드와 관련이 있는 Jackal 의 기능들은 다음과 같습니다.
-
-* Generic APIView - 제네릭 api view 들은 PaginateListMixin, CreateMixin 등과 같이 기능이 미리 정의되어 몇가지 값만 할당하여 사용하게끔 만들어진 api view 들입니다.
-* Inspect - request의 body 데이터를 점검하는 작업을 합니다.
-* JackalAPIView - Jackal 의 모든 Generic은 기본적으로 JackalAPIView 를 상속합니다.
