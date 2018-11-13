@@ -3,24 +3,19 @@
 * Django Document: https://docs.djangoproject.com/en/2.1/
 * Django REST Framework(DRF) Document: https://www.django-rest-framework.org/
 
-Jackal의 핵심 기능은 JackalAPIView 와 Generic APIViews 에 있습니다. 다음 문서를 참조해주세요.
-
-* [JackalAPIView](https://github.com/joyongjin/Jackal/wiki/JackalAPIView)
-* [Generics APIViews](https://github.com/joyongjin/Jackal/wiki/Generics-APIViews)
-
-
 ## 목차
 
-* JackalAPIView
-* QueryFilter
-* Inspect
-* Generic APIViews
-* Settings
-* Commands
-* Shortcuts
-* Structures
-* Exceptions
-* Extra
+* [JackalAPIView](https://github.com/joyongjin/Jackal/wiki/JackalAPIView)
+* [QueryFilter](https://github.com/joyongjin/Jackal/wiki/QueryFilter)
+* [Inspect](https://github.com/joyongjin/Jackal/wiki/Inspect)
+* [Generics APIViews](https://github.com/joyongjin/Jackal/wiki/Generic-APIViews)
+* [Settings](https://github.com/joyongjin/Jackal/wiki/Settings)
+* [Commands](https://github.com/joyongjin/Jackal/wiki/Commands)
+* [Shortcuts](https://github.com/joyongjin/Jackal/wiki/Shortcuts)
+* [Structures](https://github.com/joyongjin/Jackal/wiki/Structures)
+* [Exceptions](https://github.com/joyongjin/Jackal/wiki/Exceptions)
+* [Extra](https://github.com/joyongjin/Jackal/wiki/Extra)
+
 
 ## 빠르게 사용해보기
 
