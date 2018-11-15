@@ -12,7 +12,7 @@
 * [JackalAPIView](https://github.com/joyongjin/Jackal/wiki/JackalAPIView)
 * [QueryFilter](https://github.com/joyongjin/Jackal/wiki/QueryFilter)
 * [Inspect](https://github.com/joyongjin/Jackal/wiki/Inspect)
-* [Generics APIViews](https://github.com/joyongjin/Jackal/wiki/Generic-APIViews)
+* [Generic APIViews](https://github.com/joyongjin/Jackal/wiki/Generic-APIViews)
 * [Settings](https://github.com/joyongjin/Jackal/wiki/Settings)
 * [Commands](https://github.com/joyongjin/Jackal/wiki/Commands)
 * [Shortcuts](https://github.com/joyongjin/Jackal/wiki/Shortcuts)
