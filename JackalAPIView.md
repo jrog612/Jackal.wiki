@@ -310,3 +310,18 @@ inspector 를 이용해 request body 값을 검사합니다. 자세한 사항은
     >>> [Output] {'author_id': 1, 'title': 'Title', 'content': 'no content'},
     >>> PATCH /test -d {'author_id': 1, 'title': 'Title', 'hi' 'Hi!', 'content': 'Hello World'}
     >>> [Output] {'title': 'Title', 'content': 'Hello World'}
+
+## 범용 API 패턴
+
+JackalAPIView 를 상속받아 자신만의 범용 APIView 를 만드는 것은 아주 좋은 사용법입니다. 공통적으로 적용되어야 할 권한들을 미리 지정해둔다면, 매번 view 에다가 권한을 지정할 필요가 없어지죠.
+
+    class UserAPIView(JackalAPIView):
+        default_permission_classes = (
+            IsAuthenticated,
+            IsUserObj,
+        )
+        default_authentication_classes = (
+            UserAuthentication,
+        )
+
+UserAPIView 는 해당 view 를 인증된 회원 전용 view 로 만들어줍니다. `default_..._classes`에 값을 지정한 이유는, UserAPIView를 상속받고, 추가로 권한과 인증이 필요할 때를 위해서입니다. `JackalAPIView`의 `__init__` 에서는 자동으로 `default_..._classes` 와 `..._classes` 를 합쳐줍니다.
