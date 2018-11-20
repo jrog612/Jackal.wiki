@@ -186,10 +186,6 @@ jackal 의 `status_readable` `shortcut` 을 이용하여 정의한 구조체에�
             
     pprint(status_loader('my_structure'))
     >>> {
-    >>>     'set1': {
-    >>>         'a': 'a'
-    >>>     },
-    >>>     'set2': {
-    >>>         'b': 'b'
-    >>>     }
+    >>>     'a': 'a'
+    >>>     'b': 'b'
     >>> }
