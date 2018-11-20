@@ -14,6 +14,7 @@
 * [Structures](https://github.com/joyongjin/Jackal/wiki/Structures)
 * [Exceptions](https://github.com/joyongjin/Jackal/wiki/Exceptions)
 
+위의 목차의 내용만이 Jackal의 전부가 아닙니다. 코드를 탐험하며 여러가지 편리한 기능들을 찾아보세요.
 
 ## 빠르게 사용해보기
 
