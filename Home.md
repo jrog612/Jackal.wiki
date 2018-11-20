@@ -10,18 +10,16 @@
 * [Inspect](https://github.com/joyongjin/Jackal/wiki/Inspect)
 * [Generic APIViews](https://github.com/joyongjin/Jackal/wiki/Generic-APIViews)
 * [Settings](https://github.com/joyongjin/Jackal/wiki/Settings)
-* [Commands](https://github.com/joyongjin/Jackal/wiki/Commands)
 * [Shortcuts](https://github.com/joyongjin/Jackal/wiki/Shortcuts)
 * [Structures](https://github.com/joyongjin/Jackal/wiki/Structures)
 * [Exceptions](https://github.com/joyongjin/Jackal/wiki/Exceptions)
-* [Extra](https://github.com/joyongjin/Jackal/wiki/Extra)
 
 
 ## 빠르게 사용해보기
 
 먼저 Jackal을 설치합니다.
 
-    $ pip install django-jackal
+    $ pip install Django-jackal
 
 Jackal 을 이용해서 APIView 를 구현해 봅시다.
 
