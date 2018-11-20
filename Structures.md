@@ -3,7 +3,10 @@
 
 `JackalBaseStructure` 를 상속받아 함수 혹은 딕셔너리 형태로 데이터를 정의합니다.
 
-정의된 데이터는 반드시 `{prefix}_{이름}` 형태여야 하며, prefix 는 기본 값은 `'structure'` 이며, 구조체 클래스를 정의 시에 바꿀 수 있습니다. 함수일 경우엔 반드시 staticmethod 여야 합니다.
+정의된 데이터는 반드시 `{prefix}_{이름}` 형태여야 하며, prefix 는 기본 값은 `'structure'` 이며, 구조체 클래스를 정의 시에 바꿀 수 있습니다. prefix 를 뺀 이름은 structure 에 아무런 영향을 주지 않으니, 아무렇게나 지어도 좋습니다.
+
+> 함수일 경우엔 반드시 staticmethod 여야 합니다.
+
 구조체는 `structure_loader` 함수를 이용해 불러올 수 있습니다.
 
 ## Example
