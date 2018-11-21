@@ -151,10 +151,6 @@ GET 일땐 `get_inspect_map`, POST 일 땐 `post_inspect_map` 등 현재 http �
 Jackal 에서는 중요한 실행점의 전, 혹은 후를 손쉽게 오버라이딩 할 수 있게 다양한 pre 메서드와 post 메서드를 지원합니다.
 아래는 전/후처리 함수가 실행되는 순서에 맞게 정렬되어 있습니다.
 
-#### pre_dispatch(self, request, *args, **kwargs)
-
-DRF 의 dispatch 함수가 실행되기 전에 호출됩니다. dispatch 는 django의 url resolver 가 해당 클래스 뷰를 호출할 때 실행되는 함수로, API View 생명주기의 가장 첫번째 단계라고 볼 수 있습니다.
-
 #### pre_check_permissions(self, request)
 
 권한 체크가 실행되기 전에 호출됩니다. 정확하게는 `check_permissions` 함수가 실행되기 전입니다.
@@ -178,11 +174,6 @@ DRF 의 dispatch 함수가 실행되기 전에 호출됩니다. dispatch 는 dja
 #### post_method_call(self, request, response, *args, **kwargs)
 
 사용자가 정의한, 혹은 Generic 에서 정의한 get, post, put, patch, delete 함수가 실행된 후에 호출됩니다.
-
-#### post_dispatch(self, request, response, *args, **kwargs)
-
-DRF 의 dispatch 함수가 끝난 뒤에 호출됩니다. 가장 마지막에 호출되는 함수입니다.
-
 
 ## Response 함수
 
