@@ -1,9 +1,9 @@
-환영합니다! Jackal 을 이용하기 위해서는 Django 와 DRF 에 대해서 알아야 합니다. 아래의 문서를 참조하시면 도움이 될 겁니다.
+Welcome! You have to know about Django and DRF to use Jackal. It would be helpful to refer to the documents below.
 
 * Django Document: https://docs.djangoproject.com/en/dev/
 * Django REST Framework(DRF) Document: https://www.django-rest-framework.org/
 
-## 목차
+## Index
 
 * [JackalAPIView](https://github.com/joyongjin/Jackal/wiki/JackalAPIView)
 * [QueryFilter](https://github.com/joyongjin/Jackal/wiki/QueryFilter)
@@ -14,17 +14,17 @@
 * [Structures](https://github.com/joyongjin/Jackal/wiki/Structures)
 * [Exceptions](https://github.com/joyongjin/Jackal/wiki/Exceptions)
 
-> 위의 목차의 내용만이 Jackal의 전부가 아닙니다. 코드를 탐험하며 여러가지 편리한 기능들을 찾아보세요.
+> The contents of the above table of contents are not all of Jackal. Explore the code and find many convenience features.
 
-## 빠르게 사용해보기
+## Start quickly.
 
-먼저 Jackal을 설치합니다.
+First, install Jackal.
 
-    $ pip install Django-jackal
+    $ pip install django-jackal
 
-Jackal 을 이용해서 APIView 를 구현해 봅시다.
+Then you are ready to use Jackal. Let's implement APIView using Jackal.
 
-먼저 모델과 serializer 입니다.
+First, create a Model and a Serializer.
 
     class Post(models.Model):
         author = models.Foreignkey('auth.User', on_delete=models.CASECADE)
@@ -39,7 +39,7 @@ Jackal 을 이용해서 APIView 를 구현해 봅시다.
             model = Post
             fields = '__all__'
 
-DRF 를 알고 있다면 익숙할 겁니다. 그 다음에 APIView 하나를 만들어보죠.
+If you already know DRF, you are familiar with it. Next, create an APIView.
 
     class PostListView(APIView):
         def get(self, request):
@@ -47,7 +47,7 @@ DRF 를 알고 있다면 익숙할 겁니다. 그 다음에 APIView 하나를 �
             ser = PostSerializer(queryset, many=True)
             return Response(ser.data)
 
-이 간단한 APIView 는 모든 포스트 목록을 반환합니다. 여기까진 어렵지 않아요. 하지만 이제 필터링을 구현해 봅시다. GET parameter 에서 온 값들을 이용해서 포스트 목록을 필터링 해야 합니다.
+This simple APIView returns a list of all posts. It's not difficult here. But let's now implement filtering. You should filter the post list using the values from the GET parameter.
 
     class PostListView(APIView):
         def get(self, request):
@@ -85,11 +85,11 @@ DRF 를 알고 있다면 익숙할 겁니다. 그 다음에 APIView 하나를 �
             ser = PostSerializer(queryset, many=True)
             return Response(ser.data)
 
-음 코드가 늘어났네요. 단순히 몇가지의 필드에 대한 필터링과 검색 기능을 추가했을 뿐인데도요.
-이건 좋지 않아요. 만약 우리가 포스트 외에도, 댓글, 태그, 유저 등을 필터링 하고 검색할 수 있게 해준다면 어떻게 될까요?
-끔찍하군요. 게다가 저기엔 페이지네이션도 적용되지 않았습니다!
+Well, the code's stretched. We just added filtering and searching on a few fields.
+This is not good. What if we could filter out and search comments, tags, users, etc. in addition to posts?
+That's terrible. Besides, it didn't even have pagination there!
 
-자 이제 Jackal 을 사용해봅시다. 
+Now let's use Jackal. 
 
     from jackal.views.generics import PaginateListMixin, CreateMixin
 
@@ -107,5 +107,4 @@ DRF 를 알고 있다면 익숙할 겁니다. 그 다음에 APIView 하나를 �
             'author_name': 'author__name__contains',
         }
 
-깔끔해졌습니다. 그리고 명확하죠. 그럼에도 위와 같은 작동을 합니다. 심지어 페이지네이션까지 자동으로 구현되었습니다!
-
+It's clear and simple. Even pagination was implemented automatically!
