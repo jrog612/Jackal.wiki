@@ -1,20 +1,20 @@
-JackalAPIView는 Jackal 라이브러리의 핵심이자, 시작점입니다. JackalAPIView 를 상속받으면, Jackal의 모든 기능들을 이용할 수 있습니다.
+JackalAPIView is the core and starting point of the Jackal library. Once you inherit JackalAPIView, all of Jackal's features are available.
 
-Jackal은 일반적인 List, Pagination, Create, Detail, Update, Delete 등의 Generic을 지원해주는 API에 대해서는 제네릭 APIView 를 사용하는 것을 권장합니다. 하지만, 사용자 정의 제네릭을 만들거나, 간단한 API를 구현하고자 한다면 JackalAPIView 를 상속받으면 됩니다.
+Jackal recommends using generic APIView for APIs that support generic such as List, Pagination, Create, Detail, Update, and Delete. However, if you want to create a custom generic or implement a simple API, you can inherit JackalAPIView.
 
-JackalAPIView 는 DRF의 APIView 를 상속받고 있습니다. 당연히, APIView 내의 모든 것들을 그대로 사용할 수 있습니다.
+JackalAPIView is inherited by the DRF APIView. Of course, everything within APIView can be used as it is.
 
 ## Reference
 
 ### 클래스 변수
 
-대부분의 로직은 아래의 클래스 변수를 할당하는 것만으로 구현이 가능하도록 설계하였습니다. 이는 DRF의 Generics와 동일한 구조입니다.
+Most logic is designed to be implemented only by assigning the following class variables: This is the same structure as the Generic classes of DRF.
 
 #### default_permission_classes: tuple or list
 
-기존 APIView 의 번거로운점은 permission_classes 를 매번 지정해줘야 한다는 점입니다.
+The problem with existing APIView is that you need to specify `the permissions_classes` every time.
 
-밑에 서술할 범용 APIView 패턴에서 상세하게 설명하겠지만, 대부분의 API들에게 공통적으로 적용되는 권한에 대한 처리를 위한 클래스 변수입니다.
+As detailed in `General Purpose APIView pattern` we will describe below, this is a class variable for processing rights that are common to most APIs.
 
 #### default_authentication_classes: tuple or list
 
@@ -254,7 +254,7 @@ List를 구현할 때는 특정한 조건에 맞게 필터링된 쿼리셋이 �
         path('user/<int:user_id>/post', TestAPI.as_view())
     ]
 
-`TestAPI` 는 url parameter 로 온 user_id를 lookup_map 을 통해 Post의 author_id 필드에 대응시켜 필터링 합니다. 그 뒤에, filter_map 을 이용해서 GET parameter 로 온 값들을 필터링 합니다. 마지막으로, search_dict 를 통해 GET parameter로 검색 처리를 하고, 쿼리셋을 반환해줍니다.
+`TestAPI` 는 URL parameter 로 온 user_id를 lookup_map 을 통해 Post의 author_id 필드에 대응시켜 필터링 합니다. 그 뒤에, filter_map 을 이용해서 GET parameter 로 온 값들을 필터링 합니다. 마지막으로, search_dict 를 통해 GET parameter로 검색 처리를 하고, 쿼리셋을 반환해줍니다.
 
 #### get_user_queryset(self, request, queryset=None)
 
@@ -275,7 +275,7 @@ List를 구현할 때는 특정한 조건에 맞게 필터링된 쿼리셋이 �
 
 #### get_inspected_data(self, request)
 
-inspector 를 이용해 request body 값을 검사합니다. 자세한 사항은 [Inspect](https://github.com/joyongjin/Jackal/wiki/Inspect) 참조
+Check the request body value using the inspector. See [Inspect](https://github.com/joyongjin/Jackal/wiki/Inspect) for details
 
     class TestAPI(JackalAPIView):
         inspect_map = {
@@ -302,9 +302,9 @@ inspector 를 이용해 request body 값을 검사합니다. 자세한 사항은
     >>> PATCH /test -d {'author_id': 1, 'title': 'Title', 'hi' 'Hi!', 'content': 'Hello World'}
     >>> [Output] {'title': 'Title', 'content': 'Hello World'}
 
-## 범용 API 패턴
+## General Purpose API pattern.
 
-JackalAPIView 를 상속받아 자신만의 범용 APIView 를 만드는 것은 아주 좋은 사용법입니다. 공통적으로 적용되어야 할 권한들을 미리 지정해둔다면, 매번 view 에다가 권한을 지정할 필요가 없어지죠.
+It's a great use to inherit JackalAPIView and create your own universal APIView. If you predefine the permissions that should be applied in common, you don't have to assign permissions to the view every time.
 
     class UserAPIView(JackalAPIView):
         default_permission_classes = (
@@ -315,4 +315,6 @@ JackalAPIView 를 상속받아 자신만의 범용 APIView 를 만드는 것은 
             UserAuthentication,
         )
 
-UserAPIView 는 해당 view 를 인증된 회원 전용 view 로 만들어줍니다. `default_..._classes`에 값을 지정한 이유는, UserAPIView를 상속받고, 추가로 권한과 인증이 필요할 때를 위해서입니다. `JackalAPIView`의 `__init__` 에서는 자동으로 `default_..._classes` 와 `..._classes` 를 합쳐줍니다.
+UserAPIView turns the view into an authorized member only view.
+
+Why not assign it to the general 'permission_classes' or 'authentication_classes' fields? The reason is that the authority of 'permission_classes' and 'authentication_classes' are overwritten when additional permissions are required in APIView that is implemented by inheriting 'UserAPIView'.
