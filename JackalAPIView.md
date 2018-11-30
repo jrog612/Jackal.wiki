@@ -6,7 +6,7 @@ JackalAPIView is inherited by the DRF APIView. Of course, everything within APIV
 
 ## Reference
 
-### 클래스 변수
+### Class variables
 
 Most logic is designed to be implemented only by assigning the following class variables: This is the same structure as the Generic classes of DRF.
 
@@ -18,79 +18,94 @@ As detailed in `General Purpose APIView pattern` we will describe below, this is
 
 #### default_authentication_classes: tuple or list
 
-`default_permission_classes`와 동일.
+Same as `default_permission_classes`.
 
 #### model: Model class
 
-getter 함수인 `get_model` 에서 기본적으로 가져올 모델입니다.
+This is basically returned from the getter function 'get_model'.
 
 #### queryset: Queryset
 
-getter 함수인 `get_queryset` 에서 기본적으로 가져올 쿼리셋입니다.
+This is basically returned from the getter function 'get_queryser'.
 
 #### lookup_map: dict
 
-django url resolver 의 매칭 변수와 필터링 키워드를 매핑하는 딕셔너리입니다.
+This is a dictionary that maching django's url resolver parameter to filtering keywords.
 
-예시)
+example)
 
+    class User(models.Model):
+        kind = models.IntegerField()
+
+    urlpatterns = [
+        path('user/<int:user_kind>', UserDetailAPI.as_view()),
+    ]
+
+    class UserDetailAPI(JackalAPIView):
+        model = User
+        lookup_map = {
+            'user_kind': 'type'
+        }
+    # GET /user/1
+    >>> User.objects.get(type=1)
+
+    # `user_kind` in url patterns, the real model field is `kind`
+
+
+#### filter_map: dict
+
+dictionary for `filter_map` function of QueryFilter. See [QueryFilter](https://github.com/joyongjin/Jackal/wiki/QueryFilter)
+
+#### search_dict: dict
+
+dictionary for `search` function of QueryFilter. See [QueryFilter](https://github.com/joyongjin/Jackal/wiki/QueryFilter)
+
+#### extra_kwargs: dict
+
+static value dictionary.
+
+example)
+
+    class User(models.Model):
+        is_deleted = models.BooleanField(default=False)
+    
     urlpatterns = [
         path('user/<int:user_id>', UserDetailAPI.as_view()),
     ]
 
     class UserDetailAPI(JackalAPIView):
-        lookup_map = {
-            'user_id': 'id'
-        }
-
-    # url resolver 에서 등록한 user_id 라는 값은 User model의 필드에선 실제론 id 값이기에 매핑을 해줍니다.
-
-
-#### filter_map: dict
-
-QueryFilter의 `filter_map` 함수를 위한 `filter_map` 입니다. [QueryFilter](https://github.com/joyongjin/Jackal/wiki/QueryFilter) 참조
-
-#### search_dict: dict
-
-QueryFilter의 `search` 함수를 위한 `search_dict` 입니다. [QueryFilter](https://github.com/joyongjin/Jackal/wiki/QueryFilter) 참조
-
-#### extra_kwargs: dict
-
-정적 값 딕셔너리입니다. `get_object`, `get_filtered_queryset` 에서 필터링을 할 때, 정적 값이 해당 키워드 그대로 필터링 됩니다.
-
-예시)
-
-    class UserDetailAPI(JackalAPIView):
+        model = User
+        lookup_model = {'user_id': 'id'}
         extra_kwargs = {
             'is_deleted': False
         }
-
-    # get_object, get_filtered_queryset 관계없이 모두 is_deleted=False 로 필터링을 원할 때.
-
+    
+    # GET /user/1
+    >>> User.objects.get(id=1, is_deleted=False)
 
 #### inspect_map: dict
 
-Jackal의 inspector 를 위한 inspect_map. [Inspect](https://github.com/joyongjin/Jackal/wiki/Inspect) 참조
+dictionary for inspector. See [Inspect](https://github.com/joyongjin/Jackal/wiki/Inspect)
 
-`inspect_map` 은 모든 http 동사에 기본적으로 적용됩니다. 만약, 특정 동사에만 적용되는 map 을 원한다면,
+When you set `inspect_map`, all http verbs refer that. If you want a map that applies only to specific verbs, you can define like following.
 
-`{동사명}_inspect_map` 으로 정의하면 됩니다. 예) `post_inspect_map`
+`{http_verb}_inspect_map` ex) `put_inspect_map`
 
 #### user_field: str
 
-인증된 유저(request.user)를 이용하여 필터링을 해야 할때 사용하는 값입니다. 자세한 내용은 `get_user_queryset` 참조
+use when filter by `request.user`. See `get_user_queryset` function.
 
 #### serializer_class: Serializer class
 
-`get_serializer_class` 로 가져올 기본 serializer 입니다.
+This is basically returned from the getter function 'get_serializer_class'.
 
 #### query_filter: QueryFilter class
 
-`get_filtered_queryset` 에서 이용할 쿼리필터 클래스입니다. 기본값은 `JackalQueryFilter` 입니다.
+Queryfilter class for `get_filtered_queryset` function. Default is `JackalQueryfilter`.
 
 #### inspector_class: Inspector class
 
-`get_inspected_data` 에서 이용할 쿼리필터 클래스입니다. 기본값은 `BaseInspector` 입니다.
+Inspector class for `get_inspected_data` function. Default is `BaseInspector`.
 
 ### Getter 함수
 
