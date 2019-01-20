@@ -221,7 +221,7 @@ JackalAPIView 의 핵심 함수들입니다.
 
 #### get_object(self, request, **kwargs)
 
-Detail, Update, Delete 등에서는 하나의 객체를 가져와야 합니다. 그럴 땐 `get_object` 를 사용하면 됩니다.
+When you need single object of model, you can use `get_object`.
 
 
     class TestAPI(JackalAPIView):
@@ -240,7 +240,7 @@ Detail, Update, Delete 등에서는 하나의 객체를 가져와야 합니다. 
         path('post/<int:post_id>', TestAPI.as_view())
     ]
 
-`TestAPI` 는 url parameter 로 온 post_id 를 lookup_map 을 통해 Post의 id 필드에 대응시켜 Post object 하나를 가져옵니다. 또한 extra_kwargs 를 지정했기에 `is_deleted=False` 조건도 추가됩니다.
+`TestAPI` takes `post_id` from url parameter and get one object of Post by matched `id` with lookup_map. Also the condition `is_deleted=False` is added in `extra_kwargs`.
 
 #### get_filtered_queryset(self, request, **kwargs)
 
