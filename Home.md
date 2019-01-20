@@ -85,7 +85,7 @@ This simple APIView returns a list of all posts. It's not difficult here. But le
             ser = PostSerializer(queryset, many=True)
             return Response(ser.data)
 
-Well, the code's stretched. We just added filtering and searching on a few fields.
+Well, the codes are longer. We just added filtering and searching on a few fields.
 This is not good. What if we could filter out and search comments, tags, users, etc. in addition to posts?
 That's terrible. Besides, it didn't even have pagination there!
 
