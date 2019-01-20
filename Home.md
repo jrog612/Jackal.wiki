@@ -3,7 +3,7 @@ Welcome! You have to know about Django and DRF to use Jackal. It would be helpfu
 * Django Document: https://docs.djangoproject.com/en/dev/
 * Django REST Framework(DRF) Document: https://www.django-rest-framework.org/
 
-Jackal documents are currently being translated into English. There may be some un-translated Korean.
+> Jackal documents are currently being translated into English. There may be some un-translated Korean.
 
 ## Index
 
