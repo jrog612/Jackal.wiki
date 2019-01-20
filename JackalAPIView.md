@@ -190,9 +190,9 @@ Jackal 에서는 중요한 실행점의 전, 혹은 후를 손쉽게 오버라�
 
 사용자가 정의한, 혹은 Generic 에서 정의한 get, post, put, patch, delete 함수가 실행된 후에 호출됩니다.
 
-## Response 함수
+## Response Methods
 
-DRF의 Response는 멋집니다. 하지만, 매번 그것을 import 하기는 귀찮습니다. JackalAPIView 에선 간단하게 response 객체를 만들 수 있습니다. import 없이 말이죠.
+`Response` of DRF is cool. But you can use `Response` without `import` in `JackalAPIView`.
 
 #### success(self, detail='success', **kwargs)
 
@@ -215,9 +215,7 @@ Response 를 상속받지 않고도, Response 를 할 수 있습니다. 타이�
 상태값 500과 함께 data 로 주어진 key: value 값들을 리턴합니다.
 
 
-## Core 함수
-
-JackalAPIView 의 핵심 함수들입니다.
+## Core Methods
 
 #### get_object(self, request, **kwargs)
 
