@@ -1,3 +1,5 @@
+> In translating!
+
 JackalAPIView is the core and starting point of the Jackal library. Once you inherit JackalAPIView, all of Jackal's features are available.
 
 Jackal recommends using generic APIView for APIs that support generic such as List, Pagination, Create, Detail, Update, and Delete. However, if you want to create a custom generic or implement a simple API, you can inherit JackalAPIView.
