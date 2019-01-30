@@ -31,7 +31,7 @@ kwargs 항목을 통해 추가적 필터링을 할 수 있습니다.
 
 ### ordering(self, ordering_key='ordering'):
 
-ordering_keyword 로 지정한 key 값을 `params` 에서 가져옵니다. 값은 콤마로 구분되는 문자열 하나여야 하며, 방식은 django 의 order_by 와 동일합니다.
+ordering_keyword 로 지정한 key 값을 `params` 에서 가져옵니다. 값은 콤마로 구분되는 문자열 하나여야 하며, django의 `order_by` 함수를 적용시킵니다.
 
 
 # 예시
@@ -147,9 +147,7 @@ QueryFilter 의 search 는 dictionary 형태로 주어진 검색조건에 맞춰
 예시에서는 검색 타입 중 name 을 선택하였기에, search_type 의 name 을 가져와 키워드로 삼았습니다.
 만약 search_type 이 아예 없거나, 해당하는 값이 search_dict 에 없다면 all을 선택합니다.
 
-> search_type 과 search_keyword 를 검색타입, 검색어의 기준으로 삼는 이유는
-QueryFilter 클래스의 `search_keyword_key`, `search_type_key` 필드가 기본 값으로 되어있기 때문입니다.
-search 함수에 각각 키를 덮어쓰는 항목이 존재합니다. 
+> search_type 과 search_keyword 를 검색타입, 검색어의 기준으로 삼는 이유는 search 함수의 파라미터에 `search_keyword_key`, `search_type_key`의 기본 값이기 때문입니다. search 함수에 각각 키를 덮어쓰는 항목이 존재합니다. 
 
 위의 all 타입 조건을 보면 알 수 있듯, 복합 쿼리 역시 지원됩니다. 하지만 필터링 함수는 지원하지 않습니다.
 
