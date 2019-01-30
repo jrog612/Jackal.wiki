@@ -332,4 +332,6 @@ It's a great use to inherit JackalAPIView and create your own universal APIView.
 
 UserAPIView turns the view into an authorized member only view.
 
-Why not assign it to the general 'permission_classes' or 'authentication_classes' fields? The reason is that the authority of 'permission_classes' and 'authentication_classes' are overwritten when additional permissions are required in APIView that is implemented by inheriting 'UserAPIView'.
+> Why not assign it to the general `permission_classes` or `authentication_classes` fields?
+
+The reason is that the authority of `permission_classes` and `authentication_classes` are overwritten when additional permissions are required in APIView that is implemented by inheriting `UserAPIView`.
