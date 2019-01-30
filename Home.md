@@ -16,7 +16,7 @@ Welcome! You have to know about Django and DRF to use Jackal. It would be helpfu
 * [Structures](https://github.com/joyongjin/Jackal/wiki/Structures)
 * [Exceptions](https://github.com/joyongjin/Jackal/wiki/Exceptions)
 
-> The contents of the above table of contents are not all of Jackal. Explore the code and find many convenience features.
+> These contain the core functions of Jackal, but they are not all. Explore the code and find many convenience features.
 
 ## Start quickly.
 
