@@ -72,6 +72,18 @@ validator 는 후술할 `Validator` 클래스를 할당하는 옵션입니다. `
 * 유효성(validate) 검사
 * if_null 실행
 
+## Specific method inspect
+
+By default, `JackalAPIView` supports to set `inspect_map`. If you want to inspect specific HTTP method, set `{HTTP_METHOD_UPPER_CASE}_inspect_map`.
+
+    class TestAPIView(JackalAPIView):
+        inspect_map = {
+            # this inspect map will work every http method.
+        }
+        POST_inspect_map = {
+            # this inspect map will work only POST method.
+        }
+
 # Validator
 
 검증자는 주어진 target 값이 유효한 데이터인지 검증하는 클래스입니다. 아주 간단한 구조로 이루어져있으며,
